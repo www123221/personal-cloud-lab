@@ -4,7 +4,7 @@ const MAX_POSTS = 5;
 const WINDOW_MS = 10 * 60 * 1000;
 
 async function ipHash(ip) {
-  const data = new TextEncoder().encode(ip + '|zishuo-board-v1');
+  const data = new TextEncoder().encode(ip + '|mori-board-v1');
   const buf = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }

@@ -63,7 +63,7 @@ sequenceDiagram
 
 ```
 personal-cloud-lab/
-├── zishuo-site/              # Cloudflare Pages 站点
+├── mori-site/              # Cloudflare Pages 站点
 │   ├── public/               # 静态页面（主页、/play/）
 │   ├── functions/api/        # Pages Functions
 │   │   ├── stats.js          #   PV 计数
@@ -87,7 +87,7 @@ personal-cloud-lab/
 ### 1. 静态站点（Cloudflare Pages + D1）
 
 ```bash
-cd zishuo-site
+cd mori-site
 cp wrangler.example.toml wrangler.toml   # 填入你的 database_id
 npx wrangler d1 create your-site-db
 npx wrangler d1 execute your-site-db --remote --file=schema.sql

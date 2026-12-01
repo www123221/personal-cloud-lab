@@ -3,7 +3,7 @@
 import json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
-CONFIG = '/var/lib/zishuo/radar_config.json'
+CONFIG = '/var/lib/github-radar/radar_config.json'
 ENV_FILE = '/etc/github-radar/radar.env'
 POOL = '/opt/github-radar/weekly_pool.json'
 SEEN = '/opt/github-radar/seen.json'
@@ -46,7 +46,7 @@ def gh_search(q, token, per_page=10, sort='stars'):
         'q': q, 'sort': sort, 'order': 'desc', 'per_page': per_page})
     req = urllib.request.Request(url, headers={
         'Accept': 'application/vnd.github+json',
-        'User-Agent': 'zishuo-github-radar',
+        'User-Agent': 'mori-github-radar',
     })
     if token:
         req.add_header('Authorization', 'Bearer ' + token)

@@ -1,6 +1,6 @@
 # Pages 自动部署配置（GitHub Actions）
 
-推送到 `main` 且改动在 `zishuo-site/` 下时，工作流会自动部署到 Cloudflare Pages。
+推送到 `main` 且改动在 `mori-site/` 下时，工作流会自动部署到 Cloudflare Pages。
 
 ## 一次性配置
 
@@ -11,7 +11,7 @@
 | `CLOUDFLARE_API_TOKEN` | Secret | Cloudflare token（Pages:Edit + D1:Edit） |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | 你的 Account ID |
 | `D1_DATABASE_ID` | Secret | D1 数据库 ID（`wrangler d1 list` 可查） |
-| `CF_PAGES_PROJECT` | Variable | Pages 项目名，例如 `zishuo-site` |
+| `CF_PAGES_PROJECT` | Variable | Pages 项目名，例如 `mori-site` |
 
 ## 说明
 
