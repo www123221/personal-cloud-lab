@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="cool">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的课表 · 汉语言文学</title>
+<style>
+  :root{
+    --bg:#e9edf3; --paper:#eef1f6; --ink:#1f242d; --dim:#5b6472; --muted:#8a93a3;
+    --line:#d7dee8; --accent:#5b6cff; --sh1:#c2cad6; --sh2:#ffffff;
+    --c1:#dfe4ff; --c2:#dcefe6; --c3:#ece0f5; --c4:#dcebf7; --c5:#f7e3d8; --c6:#e8eecf;
+  }
+  html[data-theme="warm"]{
+    --bg:#f1efe9; --paper:#f5f3ee; --ink:#2b2721; --dim:#6b6357; --muted:#9a9183;
+    --line:#e3dccf; --accent:#a06a3f; --sh1:#d3ccc0; --sh2:#ffffff;
+    --c1:#f3e3d6; --c2:#dfe9db; --c3:#ece0ea; --c4:#dfe7ef; --c5:#f0dfd2; --c6:#e9e6cf;
+  }
+  html[data-theme="mint"]{
+    --bg:#e8f1ec; --paper:#eef5f0; --ink:#1d2a24; --dim:#55705f; --muted:#8aa596;
+    --line:#d2e2d8; --accent:#2f8f6a; --sh1:#c2d5c9; --sh2:#ffffff;
+    --c1:#d9ece3; --c2:#e2f0d9; --c3:#e6e2f2; --c4:#d8e9f0; --c5:#f2e2d6; --c6:#e9edcf;
+  }
+  html[data-theme="dark"]{
+    --bg:#15161a; --paper:#1b1d22; --ink:#eceef2; --dim:#a8adbb; --muted:#7b818f;
+    --line:#2a2d34; --accent:#8b9cff; --sh1:#0b0c0f; --sh2:#1f2229;
+    --c1:#2a3160; --c2:#1e3a31; --c3:#33284a; --c4:#1c3446; --c5:#432b1d; --c6:#323a1c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);min-height:100dvh;
+    font-family:"Inter","PingFang SC","Songti SC","Noto Serif SC",system-ui,sans-serif;
+    padding:22px 14px 96px;transition:background .35s,color .35s}
+  .wrap{max-width:760px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .kicker{font-size:11px;letter-spacing:.26em;color:var(--muted);margin-bottom:10px}
+  h1{margin:0 0 12px;font-size:28px;letter-spacing:.06em;font-weight:680}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:6px 12px;border-radius:999px;background:var(--bg);color:var(--dim);font-size:11.5px;
+    box-shadow:4px 4px 10px var(--sh1), -4px -4px 10px var(--sh2)}
+  .chip b{color:var(--accent);font-weight:650}
+  .theme-btn{width:44px;height:44px;border-radius:14px;border:0;background:var(--bg);color:var(--accent);
+    display:grid;place-items:center;cursor:pointer;flex:none;
+    box-shadow:8px 8px 18px var(--sh1), -8px -8px 18px var(--sh2);transition:transform .4s cubic-bezier(.22,1.2,.36,1)}
+  .theme-btn:active{transform:scale(.94);box-shadow:inset 5px 5px 12px var(--sh1), inset -5px -5px 12px var(--sh2)}
+  .palette{display:none;gap:10px;justify-content:flex-end;margin-top:12px}
+  .palette.on{display:flex}
+  .dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);transition:transform .3s}
+  .dot.on{border-color:var(--accent);transform:scale(1.06)}
+  .note{margin:18px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+  .board{margin-top:18px;background:var(--paper);border-radius:22px;padding:10px;
+    box-shadow:12px 12px 28px var(--sh1), -12px -12px 26px var(--sh2);transition:background .35s,box-shadow .35s}
+  .grid{display:grid;grid-template-columns:46px repeat(5,1fr)}
+  .cell{min-height:76px;border-radius:12px;margin:3px}
+  .head{display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--dim);
+    letter-spacing:.06em;min-height:auto;padding:8px 0;font-weight:600}
+  .head.today{color:var(--accent)}
+  .time{font-size:10px;color:var(--muted);display:flex;flex-direction:column;align-items:center;
+    justify-content:center;line-height:1.4;min-height:auto}
+  .time b{font-size:11px;color:var(--dim);margin-bottom:2px}
+  .slot{padding:3px}
+  .course{border-radius:12px;padding:9px 9px 8px;font-size:11.5px;line-height:1.4;cursor:pointer;color:var(--ink);
+    transition:transform .35s cubic-bezier(.22,1.2,.36,1),filter .2s}
+  .course:active{transform:scale(.97)}
+  .course .name{font-weight:650;display:block;margin-bottom:3px}
+  .course .where{opacity:.72;font-size:10.5px}
+  .empty{border:1px dashed var(--line);border-radius:12px;height:100%}
+  .c1{background:var(--c1)} .c2{background:var(--c2)} .c3{background:var(--c3)}
+  .c4{background:var(--c4)} .c5{background:var(--c5)} .c6{background:var(--c6)}
+  footer{margin-top:20px;color:var(--muted);font-size:11px;letter-spacing:.1em;text-align:center}
+  /* 抽屉 */
+  .backdrop{position:fixed;inset:0;background:rgba(20,24,32,.28);opacity:0;pointer-events:none;
+    transition:opacity .3s;z-index:8;backdrop-filter:blur(3px)}
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;transform:translateY(110%);
+    background:var(--paper);border-radius:22px 22px 0 0;padding:18px 22px calc(24px + env(safe-area-inset-bottom));
+    box-shadow:0 -16px 40px rgba(0,0,0,.18);max-width:760px;margin:0 auto;
+    transition:transform .5s cubic-bezier(.22,1.2,.36,1)}
+  .sheet.on{transform:none}
+  .sheet h3{margin:0 0 4px;font-size:19px}
+  .sheet .sub{color:var(--muted);font-size:12px;margin-bottom:16px}
+  .rows{display:grid;grid-template-columns:72px 1fr;gap:9px 12px;font-size:13.5px}
+  .rows span:nth-child(odd){color:var(--muted)}
+  .close{margin-top:18px;width:100%;padding:12px;border:0;border-radius:12px;background:var(--bg);
+    color:var(--dim);font-size:14px;box-shadow:6px 6px 14px var(--sh1), -6px -6px 14px var(--sh2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">TIMETABLE · 2026 秋</div>
+      <h1>我的课表</h1>
+      <div class="chips">
+        <span class="chip">汉语言文学 · 2024 级 1 班</span>
+        <span class="chip">第 <b>12</b> 周</span>
+        <span class="chip">已修 <b>18</b> 学分</span>
+      </div>
+    </div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="换个配色">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+    </button>
+  </header>
+
+  <div class="palette" id="palette">
+    <span class="dot on" data-theme="cool" style="background:#e9edf3" title="冷白"></span>
+    <span class="dot" data-theme="warm" style="background:#f1efe9" title="暖白"></span>
+    <span class="dot" data-theme="mint" style="background:#e8f1ec" title="薄荷"></span>
+    <span class="dot" data-theme="dark" style="background:#15161a" title="夜间"></span>
+  </div>
+
+  <div class="note">这是示例课表，课程、教师、教室均为虚构；右上角可以换配色，选完会记住。</div>
+
+  <main class="board">
+    <div class="grid" id="grid"></div>
+  </main>
+  <footer>轻触课程查看详情 · 数据不离开你的设备</footer>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet">
+  <h3 id="s-name">课程</h3>
+  <div class="sub" id="s-time">时间</div>
+  <div class="rows">
+    <span>教师</span><span id="s-teacher">—</span>
+    <span>教室</span><span id="s-room">—</span>
+    <span>学分</span><span id="s-credit">—</span>
+    <span>考核</span><span id="s-exam">—</span>
+  </div>
+  <button class="close" id="s-close" type="button">收起</button>
+</div>
+
+<script>
+const DAYS = ["周一","周二","周三","周四","周五"];
+const PERIODS = [
+  {label:"1-2 节", time:"08:00 · 09:40"},
+  {label:"3-4 节", time:"10:00 · 11:40"},
+  {label:"5-6 节", time:"14:00 · 15:40"},
+  {label:"7-8 节", time:"16:00 · 17:40"}
+];
+const COURSES = [
+  {day:0,p:1,name:"古代汉语",teacher:"王守拙",room:"文学院 B202",credit:"3.0",exam:"闭卷",c:"c1",time:"周一 10:00–11:40"},
+  {day:0,p:2,name:"大学英语（三）",teacher:"赵雪",room:"外语楼 302",credit:"2.0",exam:"机考",c:"c4",time:"周一 14:00–15:40"},
+  {day:1,p:0,name:"中国古代文学史",teacher:"陈默",room:"文学院 A105",credit:"4.0",exam:"论文+闭卷",c:"c2",time:"周二 08:00–09:40"},
+  {day:1,p:2,name:"文学概论",teacher:"周行",room:"文学院 B301",credit:"3.0",exam:"开卷",c:"c3",time:"周二 14:00–15:40"},
+  {day:1,p:3,name:"写作学",teacher:"何枝",room:"文学院写作坊",credit:"2.0",exam:"作品集",c:"c5",time:"周二 16:00–17:40"},
+  {day:2,p:0,name:"现代汉语（一）",teacher:"李静",room:"文学院 A301",credit:"3.0",exam:"闭卷",c:"c1",time:"周三 08:00–09:40"},
+  {day:2,p:2,name:"中国文化概论",teacher:"顾南",room:"文学院 A402",credit:"2.0",exam:"论文",c:"c6",time:"周三 14:00–15:40"},
+  {day:2,p:3,name:"体育（三）",teacher:"孙教练",room:"体育馆",credit:"1.0",exam:"达标",c:"c4",time:"周三 16:00–17:40"},
+  {day:3,p:1,name:"中国现当代文学",teacher:"林晚",room:"文学院 A208",credit:"3.0",exam:"闭卷",c:"c2",time:"周四 10:00–11:40"},
+  {day:3,p:2,name:"语言学纲要",teacher:"苏弦",room:"文学院 C102",credit:"2.0",exam:"闭卷",c:"c3",time:"周四 14:00–15:40"},
+  {day:3,p:3,name:"马克思主义基本原理",teacher:"郑言",room:"公教楼 101",credit:"3.0",exam:"开卷",c:"c5",time:"周四 16:00–17:40"},
+  {day:4,p:0,name:"古代汉语",teacher:"王守拙",room:"文学院 B202",credit:"3.0",exam:"闭卷",c:"c1",time:"周五 08:00–09:40"},
+  {day:4,p:1,name:"现代汉语（一）",teacher:"李静",room:"文学院 A301",credit:"3.0",exam:"闭卷",c:"c6",time:"周五 10:00–11:40"}
+];
+
+const grid = document.getElementById("grid");
+const today = (new Date().getDay() + 6) % 7;
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+grid.appendChild(el("div","cell head","时间"));
+DAYS.forEach((d,i)=>grid.appendChild(el("div","cell head"+(i===today?" today":""), d)));
+
+PERIODS.forEach((per,pi)=>{
+  grid.appendChild(el("div","cell time",`<b>${per.label}</b><span>${per.time}</span>`));
+  for(let d=0; d<5; d++){
+    const cell = el("div","cell slot");
+    const c = COURSES.find(x=>x.day===d && x.p===pi);
+    if (c){
+      const card = el("div","course "+c.c, `<span class="name">${c.name}</span><span class="where">${c.teacher} · ${c.room}</span>`);
+      card.onclick = ()=>openSheet(c);
+      cell.appendChild(card);
+    } else cell.appendChild(el("div","empty"));
+    grid.appendChild(cell);
+  }
+});
+
+/* 配色 */
+const THEMES = ["cool","warm","mint","dark"];
+const root = document.documentElement;
+function applyTheme(t){
+  root.dataset.theme = t;
+  localStorage.setItem("kebiao.theme", t);
+  document.querySelectorAll(".dot").forEach(d=>d.classList.toggle("on", d.dataset.theme===t));
+}
+const saved = localStorage.getItem("kebiao.theme");
+applyTheme(THEMES.includes(saved) ? saved : "cool");
+
+document.getElementById("theme-btn").onclick = ()=>{
+  document.getElementById("palette").classList.toggle("on");
+};
+document.querySelectorAll(".dot").forEach(d=>{
+  d.onclick = ()=> applyTheme(d.dataset.theme);
+});
+
+/* 详情 */
+const sheet=document.getElementById("sheet"), backdrop=document.getElementById("backdrop");
+function openSheet(c){
+  document.getElementById("s-name").textContent=c.name;
+  document.getElementById("s-time").textContent=c.time;
+  document.getElementById("s-teacher").textContent=c.teacher;
+  document.getElementById("s-room").textContent=c.room;
+  document.getElementById("s-credit").textContent=c.credit+" 学分";
+  document.getElementById("s-exam").textContent=c.exam;
+  sheet.classList.add("on"); backdrop.classList.add("on");
+}
+function closeSheet(){ sheet.classList.remove("on"); backdrop.classList.remove("on"); }
+backdrop.onclick=closeSheet;
+document.getElementById("s-close").onclick=closeSheet;
+</script>
+</body>
+</html>

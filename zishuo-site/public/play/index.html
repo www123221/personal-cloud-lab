@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9edf3">
+<title>可玩的 · Play</title>
+<style>
+  :root{
+    --bg:#e9edf3; --ink:#1f242d; --dim:#5b6472; --muted:#8a93a3;
+    --sh-dark:#c2cad6; --sh-light:#ffffff; --accent:#5b6cff;
+    --spring:cubic-bezier(.22,1.2,.36,1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);
+    font-family:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    padding:44px 20px calc(48px + env(safe-area-inset-bottom));position:relative;overflow-x:hidden;
+  }
+  body::before,body::after{content:"";position:fixed;width:60vmax;height:60vmax;border-radius:50%;
+    filter:blur(100px);pointer-events:none;z-index:0}
+  body::before{background:radial-gradient(circle,#cfd8ff,transparent 62%);left:-22vmax;top:-24vmax;opacity:.6}
+  body::after{background:radial-gradient(circle,#d6f0e6,transparent 62%);right:-24vmax;bottom:-26vmax;opacity:.5}
+  .wrap{position:relative;z-index:1;max-width:620px;margin:0 auto}
+  h1{margin:0 0 8px;font-size:30px;letter-spacing:.14em;font-weight:680;color:#1b2028}
+  .sub{color:var(--muted);font-size:11.5px;letter-spacing:.22em;margin-bottom:34px}
+  a.item,div.item{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:20px 22px;margin-bottom:20px;border-radius:22px;text-decoration:none;color:var(--ink);
+    background:var(--bg);
+    box-shadow:12px 12px 26px var(--sh-dark), -12px -12px 24px var(--sh-light);
+    transition:transform .5s var(--spring), box-shadow .4s;
+  }
+  a.item:hover{transform:translateY(-4px);
+    box-shadow:16px 16px 34px var(--sh-dark), -14px -14px 30px var(--sh-light)}
+  a.item:active{transform:scale(.99);
+    box-shadow:inset 9px 9px 20px var(--sh-dark), inset -9px -9px 20px var(--sh-light)}
+  .t{font-size:17px;margin-bottom:6px;font-weight:650;letter-spacing:.01em;color:#20252e}
+  .d{font-size:12.5px;color:var(--dim);letter-spacing:.02em}
+  .arrow{color:var(--accent);font-size:13px;white-space:nowrap;letter-spacing:.06em}
+  .back{display:inline-block;margin-top:14px;color:var(--muted);font-size:12.5px;text-decoration:none;
+    border-bottom:1px dotted #b9c1cf;padding-bottom:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>可玩的</h1>
+  <div class="sub">PLAY · 打开即用，无需登录</div>
+  <a class="item" href="/play/chuncan/">
+    <span><div class="t">《春蚕》· 画皮问天</div><div class="d">单文件恐怖文字游戏 · 多结局</div></span>
+    <span class="arrow">进入 →</span>
+  </a>
+
+  <a class="item" href="/play/kebiao/">
+    <span><div class="t">我的课表</div><div class="d">汉语言文学 · 虚构示例</div></span>
+    <span class="arrow">查看 →</span>
+  </a>
+
+  <a class="back" href="/">← 回主页</a>
+</div>
+</body>
+</html>

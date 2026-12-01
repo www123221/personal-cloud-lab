@@ -1,0 +1,16 @@
+# 如果偏好容器部署：SQLite 单容器，无 MySQL / Redis
+services:
+  new-api:
+    image: calciumion/new-api:latest
+    container_name: new-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"    # 只绑本机，由 Nginx 反代
+    volumes:
+      - ./data:/data             # SQLite 落盘
+    mem_limit: 256m
+    memswap_limit: 512m
+    cpus: "0.50"
+    environment:
+      - GIN_MODE=release
+      - TZ=Asia/Shanghai

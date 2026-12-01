@@ -1,0 +1,22 @@
+# 真实配置
+wrangler.toml
+radar.env
+config.json
+*.local
+.env
+.env.*
+
+# 数据与产物
+data/
+*.db
+*.db-journal
+*.tmp
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.wrangler/
+
+# 预览与临时文件
+*preview*.html
+*.log
